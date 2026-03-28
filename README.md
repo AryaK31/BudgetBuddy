@@ -1,77 +1,83 @@
-<h1 align="center">💸 Wallet - Expense Tracker with React Native & Express 🚀</h1>
+# 🎓 Final Year Project: AI-Powered Personal Finance Tracker
 
-![Demo App](/mobile/assets/images/screenshot-for-readme.png)
-
-## 🎯 What You'll Build
-
-This isn't just a front-end app — it's a **complete mobile application** with backend integration, authentication, and cloud-based storage.
-
-✅ Works on **iOS & Android (simulator or real device)**  
-✅ Uses your existing **React knowledge**  
-✅ No need for Swift, Kotlin, or native modules  
-✅ Full-stack project in **under 4 hours**
+A Smart, AI-driven platform for modern personal finance management — combining voice input, receipt scanning, machine learning, and predictive analytics to help users take control of their financial future.
 
 ---
 
-## 🧑‍🍳 App Features Overview
+## 📘 Abstract
 
-- 🔐 **Authentication** with email verification using **Clerk**
-- 📝 **Signup & Login** flows with 6-digit email code
-- 🏠 **Home Screen** that shows your current balance & past transactions
-- ➕ **Create Screen** to add **income** or **expense** transactions
-- 🔄 **Pull to refresh** functionality from scratch
-- 🗑️ **Delete transactions** to update balance
-- 🚪 **Logout** to navigate back to login screen
+In today's fast-paced digital world, many individuals struggle with managing their finances due to the limitations of traditional budgeting tools and manual tracking. Our project — **AI-Powered Personal Finance Tracker** — presents an intelligent, accessible, and bank-independent solution for effortless financial management.
+
+This platform uses cutting-edge technologies like **Tesseract OCR** for extracting transaction data from receipts, **FinBERT NLP** for intelligent expense categorization, and supports **voice-based transaction logging** via the **Web Speech API** and **Stanza**. For smarter budgeting and forecasting, it integrates **Gradient Boosted Decision Trees**, **Prophet**, and **LSTM models**.
+
+Key modules include **Group Expense Management** for shared finances, and **Celery-based Reminders** to notify users about bills. The system is built with a **Django backend** and a responsive **HTML + Tailwind CSS** frontend.
 
 ---
 
-## 🧠 What You’ll Learn
+## 🚀 Key Features
 
-- ⚙️ Build and deploy an **Express API** with **PostgreSQL** using **Neon**
-- 🔐 Implement authentication & email verification with **Clerk**
-- 📲 Build a full mobile app with **React Native & Expo**
-- 🧵 Manage state and navigation using **React Navigation**
-- 🛡️ Understand and apply **Rate Limiting** using **Redis**
-- 🚀 Deploy both backend & mobile with cloud-based tools
-- 🧪 Beginner-friendly for first-time React Native devs
+- 🧾 **Receipt Scanning:** Extract transaction data using Tesseract OCR.
+- 🗣️ **Voice Logging:** Add expenses using voice input with Web Speech API and Stanza.
+- 📊 **Smart Categorization:** FinBERT classifies expenses into intelligent categories.
+- 📈 **Forecasting Engine:** Uses Prophet + LSTM for financial trend prediction.
+- 💰 **AI Budgeting:** Gradient Boosted Decision Trees generate budget suggestions.
+- 👥 **Group Expenses:** Track and manage shared spending with others.
+- ⏰ **Bill Reminders:** Scheduled reminders using Celery and Redis.
+- 🖥️ **Dashboard:** Visualizes spending, forecasts, and trends for informed decisions.
+- 🔐 **Authentication:** Session-based login system ensures secure access.
 
 ---
 
-## 📁 .env Setup
+## 🛠️ Tech Stack
 
-### ⚙️ Backend (`/backend`)
+| Layer        | Technologies Used                                                                 |
+|--------------|------------------------------------------------------------------------------------|
+| Frontend     | HTML5, Tailwind CSS, JavaScript, Web Speech API                                   |
+| Backend      | Python, Django, Celery, Redis, SQLite                                              |
+| AI & ML      | Tesseract OCR, FinBERT (NLP), Stanza (NLP), Gradient Boosted Trees, Prophet, LSTM |                                |
+| Auth         | Django Sessions                                                                    |
 
-```bash
-PORT=5001
-NODE_ENV=development
+---
 
-CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key>
-CLERK_SECRET_KEY=<your_clerk_secret_key>
+## 📂 Folder Structure (Simplified)
 
-DATABASE_URL=<your_neon_postgres_connection_url>
+Final-Year-Project/
+├── finance_tracker/ # Django project folder
+├── templates/ # HTML templates
+├── static/ # Tailwind CSS, JS, images
+├── receipts/ # Uploaded receipt images
+├── models/ # Trained ML models (Pickle format)
+├── celery.py # Task scheduling setup
+├── requirements.txt # Dependencies
+└── README.md # Project documentation
 
-REDIS_URL=<your_redis_connection_url>
-```
 
-### ⚙️ Backend (`/backend`)
+---
 
-```bash
-EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=<your_clerk_key>
-```
+## ⚙️ Setup Instructions
 
-## ⚙️ Run the backend
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/sugapriya-k/Final-Year-Project.git
+   cd Final-Year-Project
+2. **Create Virtual Environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-```bash
-cd backend
-npm install
-npm run dev
+3. **Install Requirements**
+   ```bash
+   pip install -r requirements.txt
+   
+4. **Run Redis Server**
+    ```bash
+        redis-server
 
-```
+5. **Start Celery Worker**
+    ```bash
+    celery -A finance_tracker worker --loglevel=info
 
-## 📱 Run the mobile
-
-```bash
-cd mobile
-npm install
-npx expo start
-```
+6. **Run Django Server**
+    ```bash
+    python manage.py migrate
+    python manage.py runserver
